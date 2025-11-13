@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container results-content">
+        <h1>Analysis Results</h1>
+
+        {% if results.prediction == "Error" %}
+        <div class="error-box">
+            <p>{{ results.explanation }}</p>
+            <ul>
+                {% for item in results.advice %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Original Text -->
+        <div class="result-section">
+            <h3>Original Text</h3>
+            <div class="text-preview">{{ results.input_text }}</div>
+        </div>
+
+        {% if results.prediction != "Error" %}
+        <!-- Prediction -->
+        <div class="result-section prediction-card {{ results.prediction|lower }}">
+            <h3>Prediction</h3>
+            <p class="prediction-label">{{ results.prediction }}</p>
+        </div>
+
+        <!-- Probability Distribution -->
+        <div class="result-section">
+            <h3>Probability Distribution</h3>
+            <div class="probability-chart">
+                {% for category, prob in results.probabilities.items() %}
+                <div class="probability-row">
+                    <span class="category-name">{{ category }}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ (prob*100)|round(1) }}%;"></div>
+                    </div>
+                    <span class="percentage">{{ (prob*100)|round(1) }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Explanation -->
+        <div class="result-section explanation-box">
+            <h3>Explanation</h3>
+            <p>{{ results.explanation }}</p>
+        </div>
+
+        <!-- Advice -->
+        <div class="result-section advice-box {% if results.prediction == 'SuicideWatch' %}crisis-alert{% endif %}">
+            <h3>Advice</h3>
+            <ul>
+                {% for item in results.advice %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Action buttons -->
+        <div class="action-buttons">
+            <a href="/" class="btn primary">Analyze Another Text</a>
+            <a href="/" class="btn secondary">Home</a>
+        </div>
+    </div>
+</body>
+</html>

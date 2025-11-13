@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Analysis Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-brain"></i> Mental Health Analysis Tool</h1>
+            <p>Analyze text for mental health indicators and get supportive feedback</p>
+        </div>
+
+        <div class="main-content">
+            <form action="/analyze" method="POST">
+                <label for="text-input">Enter text to analyze:</label>
+                <textarea id="text-input" name="text" rows="6" required></textarea>
+                <button type="submit" class="analyze-btn">
+                    <i class="fas fa-search"></i> Analyze Text
+                </button>
+            </form>
+            <p class="disclaimer">
+                ⚠️ <strong>Disclaimer:</strong> This is not a diagnostic tool. Always consult qualified mental health professionals for advice.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
